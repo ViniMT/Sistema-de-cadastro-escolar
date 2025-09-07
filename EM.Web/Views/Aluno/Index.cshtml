@@ -1,0 +1,53 @@
+@model IEnumerable<EM.Domain.Models.Aluno>
+@{
+    ViewBag.Title = "Lista de Alunos";
+}
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="mb-3">
+    <a class="btn btn-primary" href="/Aluno/Add">Adicionar Aluno</a>
+</div>
+
+<table class="table table-bordered table-zebra">
+    <thead>
+        <tr>
+            <th>Matricula</th>
+            <th class="text-left">Nome</th>
+            <th>CPF</th>
+            <th>Nascimento</th>
+            <th>Sexo</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach(var a in Model) {
+    <tr>
+        <td>@a.Matricula</td>
+        <td class="text-left">@a.Nome</td>
+        <td>@a.CPF</td>
+        <td>@a.Nascimento.ToString("yyyy-MM-dd")</td>
+        <td>@a.Sexo</td>
+        <td>
+            <a class="btn btn-sm btn-secondary" href="/Aluno/Edit/@a.Matricula">Editar</a>
+            <button class="btn btn-sm btn-danger" onclick="confirmDelete(@a.Matricula, '@a.Nome')">Excluir</button>
+        </td>
+    </tr>
+}
+    </tbody>
+</table>
+
+<form id="deleteForm" method="post" action="/Aluno/Delete">
+    <input type="hidden" name="id" id="deleteId" />
+</form>
+
+@section Scripts {
+<script>
+function confirmDelete(id, nome) {
+    if (confirm('Confirma a exclusão do aluno "' + nome + '"?')) {
+        document.getElementById('deleteId').value = id;
+        document.getElementById('deleteForm').submit();
+    }
+}
+</script>
+}
